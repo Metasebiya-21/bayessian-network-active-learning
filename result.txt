@@ -1,0 +1,2038 @@
+df.shape: (171929, 31)
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>record_id</th>
+      <th>source_database</th>
+      <th>unique_id</th>
+      <th>phone</th>
+      <th>phone_9</th>
+      <th>phone_verified</th>
+      <th>full_name</th>
+      <th>full_name_norm</th>
+      <th>first_name</th>
+      <th>id_number</th>
+      <th>...</th>
+      <th>housenumber</th>
+      <th>educational_levels</th>
+      <th>bank_owner_verified</th>
+      <th>bank_name_norm</th>
+      <th>bank_mobile_9</th>
+      <th>phone_matches_bank_mobile</th>
+      <th>strong_identity_verified</th>
+      <th>business_sector</th>
+      <th>form_of_business</th>
+      <th>line_of_business</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>coop-customer-management-db</td>
+      <td>6662ddf2b96c8dca1a0f9042</td>
+      <td>251911258075</td>
+      <td>911258075</td>
+      <td>True</td>
+      <td>Surafel Yazachew Kebede</td>
+      <td>surafel yazachew kebede</td>
+      <td>surafel</td>
+      <td>AA0001790521</td>
+      <td>...</td>
+      <td>1640</td>
+      <td>MASTERS_DEGREE</td>
+      <td>True</td>
+      <td>surafel yazachew kebede</td>
+      <td>911258075.0</td>
+      <td>True</td>
+      <td>True</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>coop-customer-management-db</td>
+      <td>6662e362b96c8dca1a0f9044</td>
+      <td>251921414712</td>
+      <td>921414712</td>
+      <td>True</td>
+      <td>Adelegn Lijakal Giza</td>
+      <td>adelegn lijakal giza</td>
+      <td>adelegn</td>
+      <td>00576723</td>
+      <td>...</td>
+      <td>112/219</td>
+      <td>MASTERS_DEGREE</td>
+      <td>True</td>
+      <td>adelegn lijakal giza</td>
+      <td>921414712.0</td>
+      <td>True</td>
+      <td>True</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>coop-customer-management-db</td>
+      <td>6662e445b96c8dca1a0f9045</td>
+      <td>251913463020</td>
+      <td>913463020</td>
+      <td>True</td>
+      <td>Temesgen Tbirham Gwubet</td>
+      <td>temesgen tbirham gwubet</td>
+      <td>temesgen</td>
+      <td>W03/0026</td>
+      <td>...</td>
+      <td>112/10</td>
+      <td>PRIMARY</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>False</td>
+      <td>False</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<p>3 rows × 31 columns</p>
+</div>
+
+record_id                             int64
+source_database              string[python]
+unique_id                    string[python]
+phone                        string[python]
+phone_9                      string[python]
+phone_verified                      boolean
+full_name                    string[python]
+full_name_norm               string[python]
+first_name                   string[python]
+id_number                    string[python]
+id_types                     string[python]
+national_id                  string[python]
+dob                          string[python]
+gender                       string[python]
+marital_status               string[python]
+preferred_language           string[python]
+current_stage                string[python]
+tin_number                   string[python]
+region                       string[python]
+city                         string[python]
+subcityzone                  string[python]
+housenumber                  string[python]
+educational_levels           string[python]
+bank_owner_verified                 boolean
+bank_name_norm               string[python]
+bank_mobile_9                string[python]
+phone_matches_bank_mobile           boolean
+strong_identity_verified            boolean
+business_sector              string[python]
+form_of_business             string[python]
+line_of_business             string[python]
+dtype: object
+
+
+----- Estimating u probabilities using random sampling -----
+u probability not trained for phone_9 - Exact match on phone_9 (comparison vector value: 1). This usually means the comparison level was never observed in the training data.
+u probability not trained for bank_mobile_9 - Exact match on bank_mobile_9 (comparison vector value: 1). This usually means the comparison level was never observed in the training data.
+
+Estimated u probabilities using random sampling
+
+Your model is not yet fully trained. Missing estimates for:
+    - phone_9 (some u values are not trained, no m values are trained).
+    - bank_mobile_9 (some u values are not trained, no m values are trained).
+    - full_name_norm (no m values are trained).
+    - bank_name_norm (no m values are trained).
+    - dob (no m values are trained).
+    - gender (no m values are trained).
+    - region (no m values are trained).
+
+----- Starting EM training session -----
+
+Estimating the m probabilities of the model by blocking on:
+l."phone_9" = r."phone_9"
+
+Parameter estimates will be made for the following comparison(s):
+    - bank_mobile_9
+    - full_name_norm
+    - bank_name_norm
+    - dob
+    - gender
+    - region
+
+Parameter estimates cannot be made for the following comparison(s) since they are used in the blocking rules: 
+    - phone_9
+
+Iteration 1: Largest change in params was 0.869 in probability_two_random_records_match
+Iteration 2: Largest change in params was 0.0161 in probability_two_random_records_match
+Iteration 3: Largest change in params was 0.00532 in probability_two_random_records_match
+Iteration 4: Largest change in params was 0.00225 in probability_two_random_records_match
+Iteration 5: Largest change in params was 0.000862 in probability_two_random_records_match
+Iteration 6: Largest change in params was 0.000335 in probability_two_random_records_match
+Iteration 7: Largest change in params was 0.000131 in probability_two_random_records_match
+Iteration 8: Largest change in params was 5.13e-05 in probability_two_random_records_match
+
+EM converged after 8 iterations
+
+Your model is not yet fully trained. Missing estimates for:
+    - phone_9 (some u values are not trained, no m values are trained).
+    - bank_mobile_9 (some u values are not trained).
+
+----- Starting EM training session -----
+
+Estimating the m probabilities of the model by blocking on:
+l."bank_mobile_9" = r."bank_mobile_9"
+
+Parameter estimates will be made for the following comparison(s):
+    - phone_9
+    - full_name_norm
+    - bank_name_norm
+    - dob
+    - gender
+    - region
+
+Parameter estimates cannot be made for the following comparison(s) since they are used in the blocking rules: 
+    - bank_mobile_9
+
+Iteration 1: Largest change in params was 0.721 in probability_two_random_records_match
+Iteration 2: Largest change in params was 0.00201 in probability_two_random_records_match
+Iteration 3: Largest change in params was 0.0014 in the m_probability of full_name_norm, level `All other comparisons`
+Iteration 4: Largest change in params was 0.000709 in the m_probability of full_name_norm, level `All other comparisons`
+Iteration 5: Largest change in params was 0.000293 in the m_probability of full_name_norm, level `All other comparisons`
+Iteration 6: Largest change in params was 0.000111 in the m_probability of full_name_norm, level `All other comparisons`
+Iteration 7: Largest change in params was 4.05e-05 in the m_probability of full_name_norm, level `All other comparisons`
+
+EM converged after 7 iterations
+
+Your model is not yet fully trained. Missing estimates for:
+    - phone_9 (some u values are not trained).
+    - bank_mobile_9 (some u values are not trained).
+Teacher trained. Prior: 0.0001
+
+Blocking time: 0.10 seconds
+Predict time: 0.32 seconds
+
+ -- WARNING --
+You have called predict(), but there are some parameter estimates which have neither been estimated or specified in your settings dictionary.  To produce predictions the following untrained trained parameters will use default values.
+Comparison: 'phone_9':
+    u values not fully trained
+Comparison: 'bank_mobile_9':
+    u values not fully trained
+The 'probability_two_random_records_match' setting has been set to the default value (0.0001). 
+If this is not the desired behaviour, either: 
+ - assign a value for `probability_two_random_records_match` in your settings dictionary, or 
+ - estimate with the `linker.training.estimate_probability_two_random_records_match` function.
+Teacher pairs (tight) shape: (18960, 33)
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>match_weight</th>
+      <th>match_probability</th>
+      <th>record_id_l</th>
+      <th>record_id_r</th>
+      <th>phone_9_l</th>
+      <th>phone_9_r</th>
+      <th>gamma_phone_9</th>
+      <th>bf_phone_9</th>
+      <th>bank_mobile_9_l</th>
+      <th>bank_mobile_9_r</th>
+      <th>...</th>
+      <th>bf_dob</th>
+      <th>gender_l</th>
+      <th>gender_r</th>
+      <th>gamma_gender</th>
+      <th>bf_gender</th>
+      <th>region_l</th>
+      <th>region_r</th>
+      <th>gamma_region</th>
+      <th>bf_region</th>
+      <th>match_key</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>47.33595</td>
+      <td>1.000000</td>
+      <td>124931</td>
+      <td>133219</td>
+      <td>910983330</td>
+      <td>910983330</td>
+      <td>1</td>
+      <td>1047.639672</td>
+      <td>910983330</td>
+      <td>910983330</td>
+      <td>...</td>
+      <td>0.687088</td>
+      <td>female</td>
+      <td>female</td>
+      <td>1</td>
+      <td>1.866821</td>
+      <td>ADDIS_ABABA</td>
+      <td>ADDIS_ABABA</td>
+      <td>1</td>
+      <td>4.427773</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>15.48050</td>
+      <td>0.999978</td>
+      <td>124933</td>
+      <td>137370</td>
+      <td>991144703</td>
+      <td>991144703</td>
+      <td>1</td>
+      <td>1047.639672</td>
+      <td>991144703</td>
+      <td>None</td>
+      <td>...</td>
+      <td>0.687088</td>
+      <td>female</td>
+      <td>female</td>
+      <td>1</td>
+      <td>1.866821</td>
+      <td>ADDIS_ABABA</td>
+      <td>ADDIS_ABABA</td>
+      <td>1</td>
+      <td>4.427773</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>47.33595</td>
+      <td>1.000000</td>
+      <td>124970</td>
+      <td>124978</td>
+      <td>943140967</td>
+      <td>943140967</td>
+      <td>1</td>
+      <td>1047.639672</td>
+      <td>943140967</td>
+      <td>943140967</td>
+      <td>...</td>
+      <td>0.687088</td>
+      <td>female</td>
+      <td>female</td>
+      <td>1</td>
+      <td>1.866821</td>
+      <td>SNNP</td>
+      <td>SNNP</td>
+      <td>1</td>
+      <td>4.427773</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<p>3 rows × 33 columns</p>
+</div>
+
+
+Blocking time: 0.30 seconds
+Predict time: 2.87 seconds
+
+ -- WARNING --
+You have called predict(), but there are some parameter estimates which have neither been estimated or specified in your settings dictionary.  To produce predictions the following untrained trained parameters will use default values.
+Comparison: 'phone_9':
+    u values not fully trained
+Comparison: 'bank_mobile_9':
+    u values not fully trained
+The 'probability_two_random_records_match' setting has been set to the default value (0.0001). 
+If this is not the desired behaviour, either: 
+ - assign a value for `probability_two_random_records_match` in your settings dictionary, or 
+ - estimate with the `linker.training.estimate_probability_two_random_records_match` function.
+All candidate pairs (wide): 4336821
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>match_weight</th>
+      <th>match_probability</th>
+      <th>record_id_l</th>
+      <th>record_id_r</th>
+      <th>phone_9_l</th>
+      <th>phone_9_r</th>
+      <th>gamma_phone_9</th>
+      <th>bf_phone_9</th>
+      <th>bank_mobile_9_l</th>
+      <th>bank_mobile_9_r</th>
+      <th>...</th>
+      <th>gender_r</th>
+      <th>gamma_gender</th>
+      <th>bf_gender</th>
+      <th>region_l</th>
+      <th>region_r</th>
+      <th>gamma_region</th>
+      <th>bf_region</th>
+      <th>first_name_l</th>
+      <th>first_name_r</th>
+      <th>match_key</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>-11.180963</td>
+      <td>0.000431</td>
+      <td>129028</td>
+      <td>146560</td>
+      <td>914609850</td>
+      <td>915518254</td>
+      <td>0</td>
+      <td>0.028069</td>
+      <td>914609850</td>
+      <td>915518254</td>
+      <td>...</td>
+      <td>female</td>
+      <td>1</td>
+      <td>1.866821</td>
+      <td>TIGRAY</td>
+      <td>TIGRAY</td>
+      <td>1</td>
+      <td>4.427773</td>
+      <td>miesho</td>
+      <td>miesho</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2.969889</td>
+      <td>0.886811</td>
+      <td>129078</td>
+      <td>147173</td>
+      <td>929362269</td>
+      <td>935407121</td>
+      <td>0</td>
+      <td>0.028069</td>
+      <td>None</td>
+      <td>None</td>
+      <td>...</td>
+      <td>female</td>
+      <td>1</td>
+      <td>1.866821</td>
+      <td>AMHARA</td>
+      <td>AMHARA</td>
+      <td>1</td>
+      <td>4.427773</td>
+      <td>biruk</td>
+      <td>biruk</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>-11.595911</td>
+      <td>0.000323</td>
+      <td>129116</td>
+      <td>160592</td>
+      <td>994498832</td>
+      <td>925098322</td>
+      <td>0</td>
+      <td>0.028069</td>
+      <td>None</td>
+      <td>None</td>
+      <td>...</td>
+      <td>male</td>
+      <td>1</td>
+      <td>1.866821</td>
+      <td>SNNP</td>
+      <td>SNNP</td>
+      <td>1</td>
+      <td>4.427773</td>
+      <td>destaye</td>
+      <td>destaye</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+<p>3 rows × 35 columns</p>
+</div>
+
+teacher_pairs_train: (1683375, 38)
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>n</th>
+    </tr>
+    <tr>
+      <th>bin</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>neg_1e-4_1e-2</th>
+      <td>1179986</td>
+    </tr>
+    <tr>
+      <th>mid_0p2_0p5</th>
+      <td>230089</td>
+    </tr>
+    <tr>
+      <th>neg_1e-2_0p1</th>
+      <td>209686</td>
+    </tr>
+    <tr>
+      <th>pos_ge_0p99</th>
+      <td>29517</td>
+    </tr>
+    <tr>
+      <th>neg_0..1e-4</th>
+      <td>19752</td>
+    </tr>
+    <tr>
+      <th>mid_0p8_0p95</th>
+      <td>5724</td>
+    </tr>
+    <tr>
+      <th>mid_0p5_0p8</th>
+      <td>4953</td>
+    </tr>
+    <tr>
+      <th>pos_0p95_0p99</th>
+      <td>3567</td>
+    </tr>
+    <tr>
+      <th>neg_0p1_0p2</th>
+      <td>101</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>record_id_l</th>
+      <th>record_id_r</th>
+      <th>match_probability</th>
+      <th>match_weight</th>
+      <th>match_key</th>
+      <th>bin</th>
+      <th>gamma_phone_9</th>
+      <th>bf_phone_9</th>
+      <th>gamma_bank_mobile_9</th>
+      <th>bf_bank_mobile_9</th>
+      <th>...</th>
+      <th>bank_owner_verified_any</th>
+      <th>PHONE_TRUSTED</th>
+      <th>NAME_TRUSTED</th>
+      <th>DOB_CONFLICT</th>
+      <th>current_stage_eq</th>
+      <th>preferred_language_eq</th>
+      <th>business_sector_eq</th>
+      <th>line_of_business_eq</th>
+      <th>form_of_business_eq</th>
+      <th>educational_levels_eq</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>161</td>
+      <td>114677</td>
+      <td>0.999868</td>
+      <td>12.886033</td>
+      <td>3</td>
+      <td>pos_ge_0p99</td>
+      <td>0</td>
+      <td>0.028069</td>
+      <td>0</td>
+      <td>0.05871</td>
+      <td>...</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>161</td>
+      <td>33921</td>
+      <td>0.550544</td>
+      <td>0.292677</td>
+      <td>3</td>
+      <td>mid_0p5_0p8</td>
+      <td>0</td>
+      <td>0.028069</td>
+      <td>-1</td>
+      <td>1.00000</td>
+      <td>...</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<p>2 rows × 86 columns</p>
+</div>
+
+train_feat: (1683375, 86)
+missing features: []
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>n</th>
+    </tr>
+    <tr>
+      <th>bin</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>neg_1e-4_1e-2</th>
+      <td>1179986</td>
+    </tr>
+    <tr>
+      <th>mid_0p2_0p5</th>
+      <td>230089</td>
+    </tr>
+    <tr>
+      <th>neg_1e-2_0p1</th>
+      <td>209686</td>
+    </tr>
+    <tr>
+      <th>pos_ge_0p99</th>
+      <td>29517</td>
+    </tr>
+    <tr>
+      <th>neg_0..1e-4</th>
+      <td>19752</td>
+    </tr>
+    <tr>
+      <th>mid_0p8_0p95</th>
+      <td>5724</td>
+    </tr>
+    <tr>
+      <th>mid_0p5_0p8</th>
+      <td>4953</td>
+    </tr>
+    <tr>
+      <th>pos_0p95_0p99</th>
+      <td>3567</td>
+    </tr>
+    <tr>
+      <th>neg_0p1_0p2</th>
+      <td>101</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+sample_weight summary: count    1.683375e+06
+mean     1.626568e+00
+std      1.824081e+00
+min      4.000000e-01
+25%      7.000000e-01
+50%      7.000000e-01
+75%      2.000000e+00
+max      6.000000e+00
+Name: bin, dtype: float64
+Student ROC-AUC vs teacher>=0.5 (weighted): 0.8881027253470806
+
+
+Rows in train_feat: 1683375
+Unique feature patterns: 90
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>phone_9_eq</th>
+      <th>bank_mobile_9_eq</th>
+      <th>full_name_norm_eq</th>
+      <th>first_name_eq</th>
+      <th>dob_eq</th>
+      <th>gender_eq</th>
+      <th>phone_9_missing_l</th>
+      <th>phone_9_missing_r</th>
+      <th>dob_missing_l</th>
+      <th>dob_missing_r</th>
+      <th>name_jaccard_bin</th>
+      <th>n</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>1581593</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>67864</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>4981</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.8-1.0</td>
+      <td>4812</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.8-1.0</td>
+      <td>3695</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.8-1.0</td>
+      <td>3279</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>2262</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.8-1.0</td>
+      <td>2073</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.8-1.0</td>
+      <td>1335</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0-0.2</td>
+      <td>1303</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.8-1.0</td>
+      <td>1179</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>959</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>901</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>854</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>808</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>587</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>551</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.6-0.8</td>
+      <td>399</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0-0.2</td>
+      <td>337</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>315</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>297</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>240</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>231</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>220</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>203</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0-0.2</td>
+      <td>197</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>177</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.8-1.0</td>
+      <td>162</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2-0.4</td>
+      <td>136</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.4-0.6</td>
+      <td>115</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>record_id_l</th>
+      <th>record_id_r</th>
+      <th>match_probability</th>
+      <th>p_student</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>129028</td>
+      <td>146560</td>
+      <td>0.000431</td>
+      <td>0.007512</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>129078</td>
+      <td>147173</td>
+      <td>0.886811</td>
+      <td>0.999034</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>129116</td>
+      <td>160592</td>
+      <td>0.000323</td>
+      <td>0.007512</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>129118</td>
+      <td>141528</td>
+      <td>0.999979</td>
+      <td>0.999034</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>129121</td>
+      <td>143308</td>
+      <td>0.000323</td>
+      <td>0.007512</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+Disagreement pairs: (27109, 94)
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>record_id_l</th>
+      <th>record_id_r</th>
+      <th>match_probability</th>
+      <th>p_student</th>
+      <th>abs_diff</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>37461</td>
+      <td>120710</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>60386</td>
+      <td>114941</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>29436</td>
+      <td>163765</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>15004</td>
+      <td>22842</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>11761</td>
+      <td>15750</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>42234</td>
+      <td>151602</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>152042</td>
+      <td>171334</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>11761</td>
+      <td>113151</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>106549</td>
+      <td>156466</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>17865</td>
+      <td>20100</td>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>n</th>
+    </tr>
+    <tr>
+      <th>teacher_band</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0.2..0.5</th>
+      <td>13854</td>
+    </tr>
+    <tr>
+      <th>&gt;=0.99</th>
+      <td>7001</td>
+    </tr>
+    <tr>
+      <th>0.95..0.99</th>
+      <td>3488</td>
+    </tr>
+    <tr>
+      <th>0.8..0.95</th>
+      <td>1510</td>
+    </tr>
+    <tr>
+      <th>0.5..0.8</th>
+      <td>1146</td>
+    </tr>
+    <tr>
+      <th>1e-4..1e-2</th>
+      <td>71</td>
+    </tr>
+    <tr>
+      <th>1e-2..0.1</th>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>0..1e-4</th>
+      <td>17</td>
+    </tr>
+    <tr>
+      <th>0.1..0.2</th>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>match_probability</th>
+      <th>p_student</th>
+      <th>abs_diff</th>
+      <th>name_jaccard</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>0.999992</td>
+      <td>0.007512</td>
+      <td>0.99248</td>
+      <td>0.2</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>phone_9_eq</th>
+      <th>bank_mobile_9_eq</th>
+      <th>full_name_norm_eq</th>
+      <th>first_name_eq</th>
+      <th>dob_eq</th>
+      <th>gender_eq</th>
+      <th>phone_9_missing_l</th>
+      <th>phone_9_missing_r</th>
+      <th>dob_missing_l</th>
+      <th>dob_missing_r</th>
+      <th>name_jaccard_bin</th>
+      <th>n</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>26646</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>348</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>36</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.8,1]</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.8,1]</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>(0.2,0.5]</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+Unique patterns: 16 out of 27109 pairs
+
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>record_id_l</th>
+      <th>record_id_r</th>
+      <th>match_probability</th>
+      <th>phone_9_eq</th>
+      <th>bank_mobile_9_eq</th>
+      <th>full_name_norm_eq</th>
+      <th>name_jaccard</th>
+      <th>first_name_eq</th>
+      <th>dob_eq</th>
+      <th>gender_eq</th>
+      <th>phone_9_missing_l</th>
+      <th>phone_9_missing_r</th>
+      <th>dob_missing_l</th>
+      <th>dob_missing_r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>129028</td>
+      <td>146560</td>
+      <td>0.000431</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>129078</td>
+      <td>147173</td>
+      <td>0.886811</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1.0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>129116</td>
+      <td>160592</td>
+      <td>0.000323</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>129118</td>
+      <td>141528</td>
+      <td>0.999979</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1.0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>129121</td>
+      <td>143308</td>
+      <td>0.000323</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.2</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>phone_9_eq</th>
+      <th>bank_mobile_9_eq</th>
+      <th>full_name_norm_eq</th>
+      <th>name_jaccard</th>
+      <th>first_name_eq</th>
+      <th>dob_eq</th>
+      <th>gender_eq</th>
+      <th>phone_9_missing_l</th>
+      <th>phone_9_missing_r</th>
+      <th>dob_missing_l</th>
+      <th>dob_missing_r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>nunique</th>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+

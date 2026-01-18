@@ -1,0 +1,37 @@
+services:
+  entity-resolution:
+    build: .
+    restart: always
+    container_name: entity-resolution
+    ports:
+      - 8100:8100
+    networks:
+      - qena-network
+    environment:
+      - HOST='0.0.0.0'
+      - PORT=8100
+      - PRODUCTION=true
+      - DB_HOST=46.101.52.190
+      - DB_PORT=5432
+      - DB_NAME=identity_db
+      - DB_USER=mmulugeta
+      - DB_PASSWORD=OA8530qbhRfGf585jr4QpvdRKq0cB4PT
+      - SPLINK_U_MAX_PAIRS=1e7
+      - SPLINK_DETERMINISTIC_RECALL=0.9999
+      - SPLINK_MATCH_THRESHOLD=0.95
+      - SPLINK_DETERMINISTIC_RECAL=0.9999
+      - DUCKDB_TEMP_DIR=/tmp/duckdb_temp
+      - DUCKDB_THREADS=6
+      - DUCKDB_MEMORY_LIMIT=6GB
+      - LOG_LEVEL=INFO
+      - LOG_FORMAT=%(asctime)s - %(name)s - %(levelname)s - %(message)s
+      - LOG_FILE=entity_resolution.log
+      - SPLINK_MODEL_PATH=splink_models/splink_model.json
+      - OUTPUT_PATH=splink_models/entity_resolution_predictions.parquet
+      - LOGSTASH_HOST=http://46.101.52.190:18080
+      - MICROSERVICE=entity_resolution_service
+      - LOGSTASH_PASSWORD=zYx5VJBCe5mD0APyQaPk7SQ3
+      - ASGI_APPLICATION_FACTORY="entity_resolution:Main.main"
+networks:
+  qena-network:
+    external: true
