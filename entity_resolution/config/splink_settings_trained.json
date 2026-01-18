@@ -1,0 +1,424 @@
+{
+  "link_type": "dedupe_only",
+  "probability_two_random_records_match": 1.9654580224403835e-06,
+  "retain_matching_columns": true,
+  "retain_intermediate_calculation_columns": true,
+  "additional_columns_to_retain": [],
+  "sql_dialect": "duckdb",
+  "linker_uid": "6vetnkat",
+  "em_convergence": 0.0001,
+  "max_iterations": 25,
+  "bayes_factor_column_prefix": "bf_",
+  "term_frequency_adjustment_column_prefix": "tf_",
+  "comparison_vector_value_column_prefix": "gamma_",
+  "unique_id_column_name": "record_id",
+  "source_dataset_column_name": "source_dataset",
+  "blocking_rules_to_generate_predictions": [
+    {
+      "blocking_rule": "l.\"phone_9\" = r.\"phone_9\"",
+      "sql_dialect": "duckdb"
+    },
+    {
+      "blocking_rule": "l.\"full_name_norm\" = r.\"full_name_norm\"",
+      "sql_dialect": "duckdb"
+    }
+  ],
+  "comparisons": [
+    {
+      "output_column_name": "phone_9",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"phone_9_l\" IS NULL OR \"phone_9_r\" IS NULL",
+          "label_for_charts": "phone_9 is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"phone_9_l\" = \"phone_9_r\"",
+          "label_for_charts": "Exact match on phone_9",
+          "m_probability": 0.4956341775797019,
+          "u_probability": 5.140389168583175e-07,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.504365822420298,
+          "u_probability": 0.9999994859610831,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "full_name_norm",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"full_name_norm_l\" IS NULL OR \"full_name_norm_r\" IS NULL",
+          "label_for_charts": "full_name_norm is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"full_name_norm_l\" = \"full_name_norm_r\"",
+          "label_for_charts": "Exact match on full_name_norm",
+          "m_probability": 0.4902859136705941,
+          "u_probability": 1.028077833716635e-06,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "jaro_winkler_similarity(\"full_name_norm_l\", \"full_name_norm_r\") >= 0.93",
+          "label_for_charts": "Jaro-Winkler distance of full_name_norm >= 0.93",
+          "m_probability": 0.36057022385906223,
+          "u_probability": 3.5982724180082226e-06,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "jaro_winkler_similarity(\"full_name_norm_l\", \"full_name_norm_r\") >= 0.88",
+          "label_for_charts": "Jaro-Winkler distance of full_name_norm >= 0.88",
+          "m_probability": 0.09056088162416955,
+          "u_probability": 8.79006547827723e-05,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "jaro_winkler_similarity(\"full_name_norm_l\", \"full_name_norm_r\") >= 0.8",
+          "label_for_charts": "Jaro-Winkler distance of full_name_norm >= 0.8",
+          "m_probability": 0.038740247853893586,
+          "u_probability": 0.0016665141684546654,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.01984273299228052,
+          "u_probability": 0.9982409588265109,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "bank_name_norm",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"bank_name_norm_l\" IS NULL OR \"bank_name_norm_r\" IS NULL",
+          "label_for_charts": "bank_name_norm is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"bank_name_norm_l\" = \"bank_name_norm_r\"",
+          "label_for_charts": "Exact match on bank_name_norm",
+          "m_probability": 0.509166813677737,
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "u_probability": 1e-05
+        },
+        {
+          "sql_condition": "jaro_winkler_similarity(\"bank_name_norm_l\", \"bank_name_norm_r\") >= 0.93",
+          "label_for_charts": "Jaro-Winkler distance of bank_name_norm >= 0.93",
+          "m_probability": 0.3482142068561832,
+          "u_probability": 7.720547077965945e-07,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "jaro_winkler_similarity(\"bank_name_norm_l\", \"bank_name_norm_r\") >= 0.88",
+          "label_for_charts": "Jaro-Winkler distance of bank_name_norm >= 0.88",
+          "m_probability": 0.09321122365918161,
+          "u_probability": 9.882300259796409e-05,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "jaro_winkler_similarity(\"bank_name_norm_l\", \"bank_name_norm_r\") >= 0.8",
+          "label_for_charts": "Jaro-Winkler distance of bank_name_norm >= 0.8",
+          "m_probability": 0.03664466216138788,
+          "u_probability": 0.0018297696574779288,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.012763093645510348,
+          "u_probability": 0.9980706352852163,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "dob",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"dob_l\" IS NULL OR \"dob_r\" IS NULL",
+          "label_for_charts": "dob is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"dob_l\" = \"dob_r\"",
+          "label_for_charts": "Exact match on dob",
+          "m_probability": 0.36039234680240706,
+          "u_probability": 0.0002852915988563662,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.639607653197593,
+          "u_probability": 0.9997147084011436,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "gender",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"gender_l\" IS NULL OR \"gender_r\" IS NULL",
+          "label_for_charts": "gender is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"gender_l\" = \"gender_r\"",
+          "label_for_charts": "Exact match on gender",
+          "m_probability": 0.9823762347874789,
+          "u_probability": 0.5247013996127798,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.017623765212521052,
+          "u_probability": 0.47529860038722016,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "region",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"region_l\" IS NULL OR \"region_r\" IS NULL",
+          "label_for_charts": "region is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"region_l\" = \"region_r\"",
+          "label_for_charts": "Exact match on region",
+          "m_probability": 0.9663778018487875,
+          "u_probability": 0.23247461418809096,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.03362219815121248,
+          "u_probability": 0.7675253858119091,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "city",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"city_l\" IS NULL OR \"city_r\" IS NULL",
+          "label_for_charts": "city is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"city_l\" = \"city_r\"",
+          "label_for_charts": "Exact match on city",
+          "m_probability": 0.8856642625429003,
+          "u_probability": 0.16651416845466538,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.11433573745709971,
+          "u_probability": 0.8334858315453346,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "woreda",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"woreda_l\" IS NULL OR \"woreda_r\" IS NULL",
+          "label_for_charts": "woreda is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"woreda_l\" = \"woreda_r\"",
+          "label_for_charts": "Exact match on woreda",
+          "m_probability": 0.5161983752340913,
+          "u_probability": 0.012098419947177362,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.4838016247659087,
+          "u_probability": 0.9879015800528227,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "subcityzone",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"subcityzone_l\" IS NULL OR \"subcityzone_r\" IS NULL",
+          "label_for_charts": "subcityzone is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"subcityzone_l\" = \"subcityzone_r\"",
+          "label_for_charts": "Exact match on subcityzone",
+          "m_probability": 0.8790736537790347,
+          "u_probability": 0.03440616682207777,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.12092634622096528,
+          "u_probability": 0.9655938331779222,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "marital_status",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"marital_status_l\" IS NULL OR \"marital_status_r\" IS NULL",
+          "label_for_charts": "marital_status is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"marital_status_l\" = \"marital_status_r\"",
+          "label_for_charts": "Exact match on marital_status",
+          "m_probability": 0.7882431018260903,
+          "u_probability": 0.4843505992151654,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.21175689817390986,
+          "u_probability": 0.5156494007848346,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "educational_levels",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"educational_levels_l\" IS NULL OR \"educational_levels_r\" IS NULL",
+          "label_for_charts": "educational_levels is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"educational_levels_l\" = \"educational_levels_r\"",
+          "label_for_charts": "Exact match on educational_levels",
+          "m_probability": 0.6810406467377934,
+          "u_probability": 0.2999838591780106,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.3189593532622065,
+          "u_probability": 0.7000161408219894,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    },
+    {
+      "output_column_name": "preferred_language",
+      "comparison_levels": [
+        {
+          "sql_condition": "\"preferred_language_l\" IS NULL OR \"preferred_language_r\" IS NULL",
+          "label_for_charts": "preferred_language is NULL",
+          "fix_m_probability": false,
+          "fix_u_probability": false,
+          "is_null_level": true
+        },
+        {
+          "sql_condition": "\"preferred_language_l\" = \"preferred_language_r\"",
+          "label_for_charts": "Exact match on preferred_language",
+          "m_probability": 0.8813404379166074,
+          "u_probability": 0.7508304298701846,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        },
+        {
+          "sql_condition": "ELSE",
+          "label_for_charts": "All other comparisons",
+          "m_probability": 0.11865956208339262,
+          "u_probability": 0.2491695701298154,
+          "fix_m_probability": false,
+          "fix_u_probability": false
+        }
+      ],
+      "comparison_description": "CustomComparison"
+    }
+  ]
+}
