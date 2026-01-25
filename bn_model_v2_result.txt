@@ -1,0 +1,410 @@
+cell-1 Load / Prepare em_df
+em_df shape: (327, 8)
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Match</th>
+      <th>phone_eq</th>
+      <th>name_pattern</th>
+      <th>dob_year_diff_bin</th>
+      <th>gender_state</th>
+      <th>region_eq</th>
+      <th>woreda_bin</th>
+      <th>conflict_count_bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>1</td>
+      <td>first_low_father_high</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>1</td>
+      <td>all_low</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-2: Encode to integer-coded discrete states
+Cardinalities: {'Match': 2, 'PhoneReuse': 2, 'phone_eq': 2, 'name_pattern': 5, 'dob_year_diff_bin': 6, 'gender_state': 3, 'region_eq': 2, 'woreda_bin': 3, 'conflict_count_bin': 4}
+Example categories for name_pattern: ['all_high', 'all_low', 'first_low_father_high', 'first_low_grand_high', 'mixed']
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Match</th>
+      <th>phone_eq</th>
+      <th>name_pattern</th>
+      <th>dob_year_diff_bin</th>
+      <th>gender_state</th>
+      <th>region_eq</th>
+      <th>woreda_bin</th>
+      <th>conflict_count_bin</th>
+      <th>PhoneReuse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>1</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>1</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-3: Define BN v2 + uniform init CPDs
+
+Model OK. CPDs initialized.
+
+cell-4: 
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'Match': 'C', 'PhoneReuse_proxy': 'C', 'phone_eq': 'C', 'name_pattern': 'C', 'dob_year_diff_bin': 'C', 'gender_state': 'C', 'region_eq': 'C', 'woreda_bin': 'C', 'conflict_count_bin': 'C'}
+PhoneReuse_proxy distribution:
+PhoneReuse_proxy
+0    269
+1     58
+Name: count, dtype: int64
+BN v2 trained successfully using BayesianEstimator + PhoneReuse proxy.
+
+cell-5: 
+
+cell-6:
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>p_bn2_match</th>
+      <th>p_bn2_phoneReuse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>340.000000</td>
+      <td>340.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.882604</td>
+      <td>0.183401</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.287510</td>
+      <td>0.357786</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.003694</td>
+      <td>0.000143</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.981546</td>
+      <td>0.000295</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.998622</td>
+      <td>0.006794</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.999820</td>
+      <td>0.024364</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>0.999992</td>
+      <td>0.990234</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell 7:
+Rows phone_eq=1 & high_conflict: 64
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>p_bn2_phoneReuse</th>
+      <th>p_bn2_match</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>64.000000</td>
+      <td>64.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.920544</td>
+      <td>0.500204</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.064025</td>
+      <td>0.456149</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.850708</td>
+      <td>0.003694</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.856777</td>
+      <td>0.017265</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.902736</td>
+      <td>0.627079</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.988330</td>
+      <td>0.954508</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>0.990234</td>
+      <td>0.997748</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+Rows phone_eq=1 & conflict=0: 34
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>p_bn2_phoneReuse</th>
+      <th>p_bn2_match</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>34.000000</td>
+      <td>34.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.009199</td>
+      <td>0.998590</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.001997</td>
+      <td>0.003313</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.008367</td>
+      <td>0.983652</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.008377</td>
+      <td>0.999652</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.008386</td>
+      <td>0.999939</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.008559</td>
+      <td>0.999954</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>0.018201</td>
+      <td>0.999971</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-8

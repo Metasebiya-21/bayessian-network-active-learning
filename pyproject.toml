@@ -16,5 +16,6 @@ dependencies = [
     "psycopg2-binary==2.9.9",
     "pyarrow>=22.0.0",
     "sqlalchemy[asyncio]>=2.0.45",
+    "watchdog>=6.0.0",
     "xgboost>=3.1.2",
 ]

@@ -1,0 +1,441 @@
+cell-1 load /prepare em_df
+em_df shape: (327, 8)
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Match</th>
+      <th>phone_eq</th>
+      <th>name_pattern</th>
+      <th>dob_year_diff_bin</th>
+      <th>gender_state</th>
+      <th>region_eq</th>
+      <th>woreda_bin</th>
+      <th>conflict_count_bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>1</td>
+      <td>first_low_father_high</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>1</td>
+      <td>all_low</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-2 define riskState proxy (weak supervision)
+RiskState_proxy counts:
+RiskState_proxy
+normal           216
+reuse             63
+impersonation     48
+Name: count, dtype: int64
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Match</th>
+      <th>phone_eq</th>
+      <th>name_pattern</th>
+      <th>dob_year_diff_bin</th>
+      <th>gender_state</th>
+      <th>region_eq</th>
+      <th>woreda_bin</th>
+      <th>conflict_count_bin</th>
+      <th>RiskState_proxy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>1</td>
+      <td>first_low_father_high</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+      <td>normal</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+      <td>normal</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>1</td>
+      <td>all_low</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>1</td>
+      <td>normal</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+      <td>normal</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+      <td>normal</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-3- define BN v3 Structure
+Nodes: ['RiskState_proxy', 'Match', 'phone_eq', 'conflict_count_bin', 'name_pattern', 'dob_year_diff_bin', 'gender_state', 'region_eq', 'woreda_bin']
+Edges: [('RiskState_proxy', 'Match'), ('RiskState_proxy', 'phone_eq'), ('RiskState_proxy', 'conflict_count_bin'), ('Match', 'name_pattern'), ('Match', 'dob_year_diff_bin'), ('Match', 'gender_state'), ('Match', 'region_eq'), ('Match', 'woreda_bin'), ('Match', 'conflict_count_bin')]
+
+cell-4: Train BN v3 using Bayessian Estimator
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'Match': 'C', 'RiskState_proxy': 'C', 'phone_eq': 'C', 'name_pattern': 'C', 'dob_year_diff_bin': 'C', 'gender_state': 'C', 'region_eq': 'C', 'woreda_bin': 'C', 'conflict_count_bin': 'C'}
+BN v3 trained successfully (BayesianEstimator).
+
+cell 5: inference helper
+
+cell 6: score dataset
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>p_bn3_match</th>
+      <th>p_bn3_risk_reuse</th>
+      <th>p_bn3_risk_impersonation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>340.000000</td>
+      <td>340.000000</td>
+      <td>340.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.881462</td>
+      <td>0.166603</td>
+      <td>0.151957</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.288911</td>
+      <td>0.284088</td>
+      <td>0.301884</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.003612</td>
+      <td>0.000048</td>
+      <td>0.000062</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.980195</td>
+      <td>0.003212</td>
+      <td>0.000296</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.999120</td>
+      <td>0.008943</td>
+      <td>0.003440</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.999847</td>
+      <td>0.166171</td>
+      <td>0.014891</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>0.999994</td>
+      <td>0.914226</td>
+      <td>0.844729</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-7
+Rows phone_eq=1 & conflict=3plus: 64
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>p_bn3_risk_impersonation</th>
+      <th>p_bn3_risk_reuse</th>
+      <th>p_bn3_match</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>64.000000</td>
+      <td>64.000000</td>
+      <td>64.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.774238</td>
+      <td>0.158954</td>
+      <td>0.499195</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.064855</td>
+      <td>0.008614</td>
+      <td>0.455960</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.703331</td>
+      <td>0.149591</td>
+      <td>0.003612</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.709614</td>
+      <td>0.149842</td>
+      <td>0.016891</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.756729</td>
+      <td>0.161279</td>
+      <td>0.622293</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.842841</td>
+      <td>0.167537</td>
+      <td>0.953530</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>0.844729</td>
+      <td>0.168372</td>
+      <td>0.997697</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+Rows phone_eq=1 & conflict=0: 34
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>p_bn3_risk_impersonation</th>
+      <th>p_bn3_risk_reuse</th>
+      <th>p_bn3_match</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>34.000000</td>
+      <td>34.000000</td>
+      <td>34.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.007187</td>
+      <td>0.007216</td>
+      <td>0.998289</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.001552</td>
+      <td>0.001558</td>
+      <td>0.004016</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.006540</td>
+      <td>0.006566</td>
+      <td>0.980196</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.006548</td>
+      <td>0.006574</td>
+      <td>0.999577</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.006555</td>
+      <td>0.006581</td>
+      <td>0.999925</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.006690</td>
+      <td>0.006716</td>
+      <td>0.999944</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>0.014178</td>
+      <td>0.014234</td>
+      <td>0.999964</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+df_score['conflict_count_bin'].value_counts()
+conflict_count_bin
+1        127
+2         81
+3plus     74
+0         58
+Name: count, dtype: int64

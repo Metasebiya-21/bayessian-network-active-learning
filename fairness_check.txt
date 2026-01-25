@@ -1,0 +1,517 @@
+cell-1
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>record_id_l</th>
+      <th>record_id_r</th>
+      <th>match_probability</th>
+      <th>match_weight</th>
+      <th>logit_p</th>
+      <th>bucket</th>
+      <th>hv_score</th>
+      <th>query_type</th>
+      <th>phone_9_l</th>
+      <th>phone_9_r</th>
+      <th>...</th>
+      <th>region_eq</th>
+      <th>jw_woreda</th>
+      <th>woreda_bin</th>
+      <th>conflict_count</th>
+      <th>conflict_count_bin</th>
+      <th>p_bn3_match</th>
+      <th>p_bn3_risk_normal</th>
+      <th>p_bn3_risk_reuse</th>
+      <th>p_bn3_risk_impersonation</th>
+      <th>Match</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>103,239</td>
+      <td>92,404</td>
+      <td>1.0</td>
+      <td>43.223896</td>
+      <td>27.631043</td>
+      <td>easy_yes</td>
+      <td>0</td>
+      <td>other_tricky</td>
+      <td>943232212</td>
+      <td>943232212</td>
+      <td>...</td>
+      <td>1</td>
+      <td>1.0</td>
+      <td>high</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.988800</td>
+      <td>0.981578</td>
+      <td>0.012184</td>
+      <td>0.012166</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>29,981</td>
+      <td>29,984</td>
+      <td>1.0</td>
+      <td>55.297585</td>
+      <td>27.631043</td>
+      <td>easy_yes</td>
+      <td>0</td>
+      <td>other_tricky</td>
+      <td>962228702</td>
+      <td>962228702</td>
+      <td>...</td>
+      <td>1</td>
+      <td>1.0</td>
+      <td>high</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.999892</td>
+      <td>0.986864</td>
+      <td>0.007800</td>
+      <td>0.007737</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>113,157</td>
+      <td>124,606</td>
+      <td>1.0</td>
+      <td>27.474691</td>
+      <td>19.044005</td>
+      <td>easy_yes</td>
+      <td>1</td>
+      <td>uncertainty_band</td>
+      <td>962028277</td>
+      <td>962028277</td>
+      <td>...</td>
+      <td>1</td>
+      <td>1.0</td>
+      <td>high</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0.839549</td>
+      <td>0.971008</td>
+      <td>0.019571</td>
+      <td>0.019421</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<p>3 rows × 49 columns</p>
+</div>
+
+cell-3
+Labeled rows: 327
+Label counts:
+y_true
+1    297
+0     30
+Name: count, dtype: int64
+XGB feature columns: 28
+Scored XGB.
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>y_true</th>
+      <th>score_bn</th>
+      <th>score_xgb</th>
+      <th>phone_eq</th>
+      <th>name_pattern</th>
+      <th>dob_year_diff_bin</th>
+      <th>gender_state</th>
+      <th>region_eq</th>
+      <th>woreda_bin</th>
+      <th>conflict_count_bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>0.988800</td>
+      <td>0.976706</td>
+      <td>1</td>
+      <td>first_low_father_high</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>0.999892</td>
+      <td>0.979635</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>0.839549</td>
+      <td>0.489269</td>
+      <td>1</td>
+      <td>all_low</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>0.999856</td>
+      <td>0.979635</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>0.999853</td>
+      <td>0.979635</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-4
+dob_group counts:
+dob_group
+dob_clean         287
+calendar_shift     40
+Name: count, dtype: int64
+
+name_group counts:
+name_group
+name_noisy    171
+name_clean    156
+Name: count, dtype: int64
+
+geo_group counts:
+geo_group
+geo_noisy    327
+Name: count, dtype: int64
+
+conflict_count_bin counts:
+conflict_count_bin
+1        123
+2         78
+3plus     68
+0         58
+Name: count, dtype: int64
+
+
+cell-6
+BN v3 fairness by dob_group (threshold=0.5)
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>group</th>
+      <th>n</th>
+      <th>pos</th>
+      <th>neg</th>
+      <th>TPR</th>
+      <th>FPR</th>
+      <th>FNR</th>
+      <th>Precision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>calendar_shift</td>
+      <td>40</td>
+      <td>36</td>
+      <td>4</td>
+      <td>0.972222</td>
+      <td>0.750000</td>
+      <td>0.027778</td>
+      <td>0.921053</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>dob_clean</td>
+      <td>287</td>
+      <td>261</td>
+      <td>26</td>
+      <td>0.980843</td>
+      <td>0.076923</td>
+      <td>0.019157</td>
+      <td>0.992248</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-8
+dob_group unique groups: 2 counts:
+ dob_group
+dob_clean         287
+calendar_shift     40
+Name: count, dtype: int64 
+
+name_group unique groups: 2 counts:
+ name_group
+name_noisy    171
+name_clean    156
+Name: count, dtype: int64 
+
+geo_group unique groups: 1 counts:
+ geo_group
+geo_noisy    327
+Name: count, dtype: int64
+
+
+cell-9
+BN v3 parity across conflict_count_bin (threshold=0.5)
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>group</th>
+      <th>n</th>
+      <th>pos</th>
+      <th>neg</th>
+      <th>TPR</th>
+      <th>FPR</th>
+      <th>FNR</th>
+      <th>Precision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>58</td>
+      <td>58</td>
+      <td>0</td>
+      <td>1.000000</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>1.000000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>123</td>
+      <td>120</td>
+      <td>3</td>
+      <td>0.991667</td>
+      <td>0.666667</td>
+      <td>0.008333</td>
+      <td>0.983471</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>78</td>
+      <td>72</td>
+      <td>6</td>
+      <td>1.000000</td>
+      <td>0.500000</td>
+      <td>0.000000</td>
+      <td>0.960000</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3plus</td>
+      <td>68</td>
+      <td>47</td>
+      <td>21</td>
+      <td>0.893617</td>
+      <td>0.000000</td>
+      <td>0.106383</td>
+      <td>1.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+TPR gap (Equality of Opportunity): 0.1063829787234043
+FPR gap: 0.6666666666666666
+XGBoost parity across conflict_count_bin (threshold=0.5)
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>group</th>
+      <th>n</th>
+      <th>pos</th>
+      <th>neg</th>
+      <th>TPR</th>
+      <th>FPR</th>
+      <th>FNR</th>
+      <th>Precision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>58</td>
+      <td>58</td>
+      <td>0</td>
+      <td>1.000000</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>1.000000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>123</td>
+      <td>120</td>
+      <td>3</td>
+      <td>0.975000</td>
+      <td>0.333333</td>
+      <td>0.025000</td>
+      <td>0.991525</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>78</td>
+      <td>72</td>
+      <td>6</td>
+      <td>0.986111</td>
+      <td>0.000000</td>
+      <td>0.013889</td>
+      <td>1.000000</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3plus</td>
+      <td>68</td>
+      <td>47</td>
+      <td>21</td>
+      <td>0.808511</td>
+      <td>0.000000</td>
+      <td>0.191489</td>
+      <td>1.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+TPR gap (Equality of Opportunity): 0.19148936170212771
+FPR gap: 0.3333333333333333
+
+== score_bn ==
+ROC AUC: 0.9852974186307519
+PR AUC : 0.9985674784014236
+              precision    recall  f1-score   support
+
+           0       0.81      0.83      0.82        30
+           1       0.98      0.98      0.98       297
+
+    accuracy                           0.97       327
+   macro avg       0.89      0.91      0.90       327
+weighted avg       0.97      0.97      0.97       327
+
+== score_xgb ==
+ROC AUC: 0.9909090909090909
+PR AUC : 0.9990773135229172
+              precision    recall  f1-score   support
+
+           0       0.69      0.97      0.81        30
+           1       1.00      0.96      0.98       297
+
+    accuracy                           0.96       327
+   macro avg       0.84      0.96      0.89       327
+weighted avg       0.97      0.96      0.96       327
