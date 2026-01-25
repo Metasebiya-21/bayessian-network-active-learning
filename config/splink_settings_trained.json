@@ -37,16 +37,16 @@
         {
           "sql_condition": "\"phone_9_l\" = \"phone_9_r\"",
           "label_for_charts": "Exact match on phone_9",
-          "m_probability": 0.49559948984405516,
-          "u_probability": 1.0085545597760202e-06,
+          "m_probability": 0.49474395901933477,
+          "u_probability": 1.4228589885085165e-06,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.5044005101559449,
-          "u_probability": 0.9999989914454402,
+          "m_probability": 0.5052560409806653,
+          "u_probability": 0.9999985771410115,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -66,40 +66,40 @@
         {
           "sql_condition": "\"full_name_norm_l\" = \"full_name_norm_r\"",
           "label_for_charts": "Exact match on full_name_norm",
-          "m_probability": 0.4900493672656891,
-          "u_probability": 1.0085545597760202e-06,
+          "m_probability": 0.4900284143803547,
+          "u_probability": 1.4228589885085165e-06,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "jaro_winkler_similarity(\"full_name_norm_l\", \"full_name_norm_r\") >= 0.93",
           "label_for_charts": "Jaro-Winkler distance of full_name_norm >= 0.93",
-          "m_probability": 0.3603968300169688,
-          "u_probability": 2.0171091195520405e-06,
+          "m_probability": 0.3603816631276517,
+          "u_probability": 1.4228589885085165e-06,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "jaro_winkler_similarity(\"full_name_norm_l\", \"full_name_norm_r\") >= 0.88",
           "label_for_charts": "Jaro-Winkler distance of full_name_norm >= 0.88",
-          "m_probability": 0.09052075093250052,
-          "u_probability": 8.169291934185764e-05,
+          "m_probability": 0.09051710250017056,
+          "u_probability": 8.347439399249963e-05,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "jaro_winkler_similarity(\"full_name_norm_l\", \"full_name_norm_r\") >= 0.8",
           "label_for_charts": "Jaro-Winkler distance of full_name_norm >= 0.8",
-          "m_probability": 0.03873458456047363,
-          "u_probability": 0.0015879691543673438,
+          "m_probability": 0.038730321780660784,
+          "u_probability": 0.0016192135289226919,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.020298467224367938,
-          "u_probability": 0.9983273122626115,
+          "m_probability": 0.02034249821116229,
+          "u_probability": 0.9982944663591078,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -119,40 +119,40 @@
         {
           "sql_condition": "\"bank_name_norm_l\" = \"bank_name_norm_r\"",
           "label_for_charts": "Exact match on bank_name_norm",
-          "m_probability": 0.5090700766694407,
+          "m_probability": 0.5096182142009991,
+          "u_probability": 6.80385506427942e-07,
           "fix_m_probability": false,
-          "fix_u_probability": false,
-          "u_probability": 1e-05
+          "fix_u_probability": false
         },
         {
           "sql_condition": "jaro_winkler_similarity(\"bank_name_norm_l\", \"bank_name_norm_r\") >= 0.93",
           "label_for_charts": "Jaro-Winkler distance of bank_name_norm >= 0.93",
-          "m_probability": 0.3481350994694458,
-          "u_probability": 4.5304286238521025e-06,
+          "m_probability": 0.34771046134867445,
+          "u_probability": 1.360771012855884e-06,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "jaro_winkler_similarity(\"bank_name_norm_l\", \"bank_name_norm_r\") >= 0.88",
           "label_for_charts": "Jaro-Winkler distance of bank_name_norm >= 0.88",
-          "m_probability": 0.0931966612818461,
-          "u_probability": 8.305785810395522e-05,
+          "m_probability": 0.09309611937096741,
+          "u_probability": 9.729512741919571e-05,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "jaro_winkler_similarity(\"bank_name_norm_l\", \"bank_name_norm_r\") >= 0.8",
           "label_for_charts": "Jaro-Winkler distance of bank_name_norm >= 0.8",
-          "m_probability": 0.03663965317141984,
-          "u_probability": 0.0017200527341891816,
+          "m_probability": 0.03661049501458544,
+          "u_probability": 0.001703685308095567,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.012958509407847658,
-          "u_probability": 0.998192358979083,
+          "m_probability": 0.01296471006477369,
+          "u_probability": 0.998196978407966,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -172,16 +172,16 @@
         {
           "sql_condition": "\"dob_l\" = \"dob_r\"",
           "label_for_charts": "Exact match on dob",
-          "m_probability": 0.36028852847341053,
-          "u_probability": 0.00032425029096799047,
+          "m_probability": 0.3599479337184802,
+          "u_probability": 0.00033626900761751273,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.6397114715265896,
-          "u_probability": 0.9996757497090321,
+          "m_probability": 0.6400520662815199,
+          "u_probability": 0.9996637309923825,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -201,16 +201,16 @@
         {
           "sql_condition": "\"gender_l\" = \"gender_r\"",
           "label_for_charts": "Exact match on gender",
-          "m_probability": 0.9822407792848871,
-          "u_probability": 0.5305143224833033,
+          "m_probability": 0.9821053977152685,
+          "u_probability": 0.5369405022028229,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.017759220715112902,
-          "u_probability": 0.4694856775166966,
+          "m_probability": 0.017894602284731536,
+          "u_probability": 0.46305949779717714,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -230,16 +230,16 @@
         {
           "sql_condition": "\"region_l\" = \"region_r\"",
           "label_for_charts": "Exact match on region",
-          "m_probability": 0.9664124049814402,
-          "u_probability": 0.21988103090412883,
+          "m_probability": 0.9657040581291917,
+          "u_probability": 0.215434605163745,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.033587595018559846,
-          "u_probability": 0.7801189690958712,
+          "m_probability": 0.03429594187080835,
+          "u_probability": 0.784565394836255,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -259,16 +259,16 @@
         {
           "sql_condition": "\"city_l\" = \"city_r\"",
           "label_for_charts": "Exact match on city",
-          "m_probability": 0.8856304238177619,
-          "u_probability": 0.1543412693805542,
+          "m_probability": 0.8849153163284103,
+          "u_probability": 0.1471967519599996,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.11436957618223816,
-          "u_probability": 0.8456587306194457,
+          "m_probability": 0.11508468367158972,
+          "u_probability": 0.8528032480400004,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -288,16 +288,16 @@
         {
           "sql_condition": "\"woreda_l\" = \"woreda_r\"",
           "label_for_charts": "Exact match on woreda",
-          "m_probability": 0.5160856103707476,
-          "u_probability": 0.01161148864670132,
+          "m_probability": 0.5156220918703007,
+          "u_probability": 0.011290386073815079,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.4839143896292525,
-          "u_probability": 0.9883885113532986,
+          "m_probability": 0.4843779081296993,
+          "u_probability": 0.988709613926185,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -317,16 +317,16 @@
         {
           "sql_condition": "\"subcityzone_l\" = \"subcityzone_r\"",
           "label_for_charts": "Exact match on subcityzone",
-          "m_probability": 0.8790442899270855,
-          "u_probability": 0.030532980742659234,
+          "m_probability": 0.8782890136647725,
+          "u_probability": 0.03156944666436796,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.12095571007291456,
-          "u_probability": 0.9694670192573408,
+          "m_probability": 0.12171098633522745,
+          "u_probability": 0.968430553335632,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -346,16 +346,16 @@
         {
           "sql_condition": "\"marital_status_l\" = \"marital_status_r\"",
           "label_for_charts": "Exact match on marital_status",
-          "m_probability": 0.7881974622280501,
-          "u_probability": 0.4812015515603348,
+          "m_probability": 0.7878088018219027,
+          "u_probability": 0.4890375829230361,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.21180253777194996,
-          "u_probability": 0.5187984484396653,
+          "m_probability": 0.21219119817809726,
+          "u_probability": 0.5109624170769639,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -375,16 +375,16 @@
         {
           "sql_condition": "\"educational_levels_l\" = \"educational_levels_r\"",
           "label_for_charts": "Exact match on educational_levels",
-          "m_probability": 0.6809597226687527,
-          "u_probability": 0.30159966838726077,
+          "m_probability": 0.6805719492855474,
+          "u_probability": 0.2982848383466189,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.31904027733124735,
-          "u_probability": 0.6984003316127393,
+          "m_probability": 0.3194280507144526,
+          "u_probability": 0.7017151616533811,
           "fix_m_probability": false,
           "fix_u_probability": false
         }
@@ -404,16 +404,16 @@
         {
           "sql_condition": "\"preferred_language_l\" = \"preferred_language_r\"",
           "label_for_charts": "Exact match on preferred_language",
-          "m_probability": 0.8813216758875866,
-          "u_probability": 0.7527266272523545,
+          "m_probability": 0.8811888468048578,
+          "u_probability": 0.7575405597811833,
           "fix_m_probability": false,
           "fix_u_probability": false
         },
         {
           "sql_condition": "ELSE",
           "label_for_charts": "All other comparisons",
-          "m_probability": 0.1186783241124135,
-          "u_probability": 0.24727337274764552,
+          "m_probability": 0.11881115319514235,
+          "u_probability": 0.24245944021881674,
           "fix_m_probability": false,
           "fix_u_probability": false
         }

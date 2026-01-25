@@ -1,0 +1,335 @@
+cell 1: loaded dataset
+Train rows: 327
+Match
+1    297
+0     30
+Name: count, dtype: int64
+
+cell 2: Select BN evidence columns
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Match</th>
+      <th>phone_eq</th>
+      <th>name_pattern</th>
+      <th>dob_year_diff_bin</th>
+      <th>gender_state</th>
+      <th>region_eq</th>
+      <th>woreda_bin</th>
+      <th>conflict_count_bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>1</td>
+      <td>first_low_father_high</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>1</td>
+      <td>all_low</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+cell 4: Fit parameters with smoothing
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'Match': 'C', 'phone_eq': 'C', 'name_pattern': 'C', 'dob_year_diff_bin': 'C', 'gender_state': 'C', 'region_eq': 'C', 'woreda_bin': 'C', 'conflict_count_bin': 'C'}
+Fitted BN v1.
+
+count    340.000000
+mean       0.870198
+std        0.291572
+min        0.003599
+25%        0.949694
+50%        0.997601
+75%        0.999740
+max        0.999978
+Name: p_bn_match, dtype: float64
+
+cell 5: Inference: compute posterior P(Match=1 | evidence)
+
+count    340.000000
+mean       0.870198
+std        0.291572
+min        0.003599
+25%        0.949694
+50%        0.997601
+75%        0.999740
+max        0.999978
+Name: p_bn_match, dtype: float64
+
+cell 6: Quick sanity check
+1. P(match) should be higher when conflict is low
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+    <tr>
+      <th>conflict_count_bin</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>58.0</td>
+      <td>0.997414</td>
+      <td>0.010365</td>
+      <td>0.923879</td>
+      <td>0.999753</td>
+      <td>0.999806</td>
+      <td>0.999959</td>
+      <td>0.999978</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>127.0</td>
+      <td>0.973938</td>
+      <td>0.098693</td>
+      <td>0.249421</td>
+      <td>0.996673</td>
+      <td>0.999283</td>
+      <td>0.999740</td>
+      <td>0.999962</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>81.0</td>
+      <td>0.921935</td>
+      <td>0.182066</td>
+      <td>0.195687</td>
+      <td>0.954681</td>
+      <td>0.994080</td>
+      <td>0.998688</td>
+      <td>0.999905</td>
+    </tr>
+    <tr>
+      <th>3plus</th>
+      <td>74.0</td>
+      <td>0.535815</td>
+      <td>0.440086</td>
+      <td>0.003599</td>
+      <td>0.015700</td>
+      <td>0.802696</td>
+      <td>0.962968</td>
+      <td>0.995870</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+2. With phone_eq=1 + conflict_count=3plus, p should drop
+count    64.000000
+mean      0.465757
+std       0.432984
+min       0.003599
+25%       0.014330
+50%       0.477246
+75%       0.896672
+max       0.993800
+Name: p_bn_match, dtype: float64
+
+3. EC↔GC bucket should be “less bad” than random mismatches (if your labels support it)
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+    <tr>
+      <th>dob_year_diff_bin</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>174.0</td>
+      <td>0.960077</td>
+      <td>0.144901</td>
+      <td>0.057236</td>
+      <td>0.997508</td>
+      <td>0.999625</td>
+      <td>0.999839</td>
+      <td>0.999978</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>32.0</td>
+      <td>0.850028</td>
+      <td>0.318638</td>
+      <td>0.014551</td>
+      <td>0.911862</td>
+      <td>0.982861</td>
+      <td>0.998001</td>
+      <td>0.999810</td>
+    </tr>
+    <tr>
+      <th>2_4</th>
+      <td>44.0</td>
+      <td>0.743454</td>
+      <td>0.366811</td>
+      <td>0.008119</td>
+      <td>0.665155</td>
+      <td>0.958418</td>
+      <td>0.996673</td>
+      <td>0.999700</td>
+    </tr>
+    <tr>
+      <th>5_6</th>
+      <td>18.0</td>
+      <td>0.768687</td>
+      <td>0.417289</td>
+      <td>0.009910</td>
+      <td>0.890488</td>
+      <td>0.994449</td>
+      <td>0.997515</td>
+      <td>0.999745</td>
+    </tr>
+    <tr>
+      <th>7_8</th>
+      <td>40.0</td>
+      <td>0.909052</td>
+      <td>0.193687</td>
+      <td>0.013465</td>
+      <td>0.914975</td>
+      <td>0.993561</td>
+      <td>0.999283</td>
+      <td>0.999887</td>
+    </tr>
+    <tr>
+      <th>9_plus</th>
+      <td>32.0</td>
+      <td>0.584453</td>
+      <td>0.469970</td>
+      <td>0.003599</td>
+      <td>0.012204</td>
+      <td>0.934387</td>
+      <td>0.982529</td>
+      <td>0.999294</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+

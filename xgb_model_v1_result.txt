@@ -1,0 +1,526 @@
+cell-1: load labeled pairs (bn_v3_scored has labels) 
+Loaded: /Users/metasebiya21/work-projects/dynamic-bayessian-network/entity_resolution/data/results/bn_v3_scored.csv
+Shape: (327, 49)
+Label counts:
+Match
+1    297
+0     30
+Name: count, dtype: int64
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Match</th>
+      <th>phone_eq</th>
+      <th>name_pattern</th>
+      <th>dob_year_diff_bin</th>
+      <th>gender_state</th>
+      <th>region_eq</th>
+      <th>woreda_bin</th>
+      <th>conflict_count_bin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>1</td>
+      <td>first_low_father_high</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>1</td>
+      <td>all_low</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1</td>
+      <td>1</td>
+      <td>mixed</td>
+      <td>0</td>
+      <td>agree</td>
+      <td>1</td>
+      <td>high</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-2
+
+cell-3 cross-fit BN v3 features
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'Match': 'C', 'RiskState_proxy': 'C', 'phone_eq': 'C', 'name_pattern': 'C', 'dob_year_diff_bin': 'C', 'gender_state': 'C', 'region_eq': 'C', 'woreda_bin': 'C', 'conflict_count_bin': 'C'}
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'Match': 'C', 'RiskState_proxy': 'C', 'phone_eq': 'C', 'name_pattern': 'C', 'dob_year_diff_bin': 'C', 'gender_state': 'C', 'region_eq': 'C', 'woreda_bin': 'C', 'conflict_count_bin': 'C'}
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'Match': 'C', 'RiskState_proxy': 'C', 'phone_eq': 'C', 'name_pattern': 'C', 'dob_year_diff_bin': 'C', 'gender_state': 'C', 'region_eq': 'C', 'woreda_bin': 'C', 'conflict_count_bin': 'C'}
+Fold 1/5: scored 66 rows
+Fold 2/5: scored 66 rows
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'Match': 'C', 'RiskState_proxy': 'C', 'phone_eq': 'C', 'name_pattern': 'C', 'dob_year_diff_bin': 'C', 'gender_state': 'C', 'region_eq': 'C', 'woreda_bin': 'C', 'conflict_count_bin': 'C'}
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'Match': 'C', 'RiskState_proxy': 'C', 'phone_eq': 'C', 'name_pattern': 'C', 'dob_year_diff_bin': 'C', 'gender_state': 'C', 'region_eq': 'C', 'woreda_bin': 'C', 'conflict_count_bin': 'C'}
+Fold 3/5: scored 65 rows
+Fold 4/5: scored 65 rows
+Fold 5/5: scored 65 rows
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>p_bn3_match</th>
+      <th>p_bn3_risk_reuse</th>
+      <th>p_bn3_risk_impersonation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>327.000000</td>
+      <td>327.000000</td>
+      <td>327.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.899694</td>
+      <td>0.164647</td>
+      <td>0.142156</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.261307</td>
+      <td>0.278890</td>
+      <td>0.288713</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.004700</td>
+      <td>0.000067</td>
+      <td>0.000091</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.979157</td>
+      <td>0.003972</td>
+      <td>0.000473</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.998920</td>
+      <td>0.009382</td>
+      <td>0.004244</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.999802</td>
+      <td>0.185991</td>
+      <td>0.014331</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>0.999989</td>
+      <td>0.905404</td>
+      <td>0.977093</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-4 Build X matrix (one-hot evidence + BN posteriors)
+X shape: (327, 28)
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>phone_eq_0</th>
+      <th>phone_eq_1</th>
+      <th>name_pattern_all_high</th>
+      <th>name_pattern_all_low</th>
+      <th>name_pattern_first_low_father_high</th>
+      <th>name_pattern_first_low_grand_high</th>
+      <th>name_pattern_mixed</th>
+      <th>dob_year_diff_bin_0</th>
+      <th>dob_year_diff_bin_1</th>
+      <th>dob_year_diff_bin_2_4</th>
+      <th>...</th>
+      <th>woreda_bin_high</th>
+      <th>woreda_bin_low</th>
+      <th>woreda_bin_med</th>
+      <th>conflict_count_bin_0</th>
+      <th>conflict_count_bin_1</th>
+      <th>conflict_count_bin_2</th>
+      <th>conflict_count_bin_3plus</th>
+      <th>p_bn3_match</th>
+      <th>p_bn3_risk_reuse</th>
+      <th>p_bn3_risk_impersonation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>...</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.988800</td>
+      <td>0.012184</td>
+      <td>0.012166</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>...</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.999892</td>
+      <td>0.007800</td>
+      <td>0.007737</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>...</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.839549</td>
+      <td>0.019571</td>
+      <td>0.019421</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>...</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.999856</td>
+      <td>0.007953</td>
+      <td>0.007941</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>...</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+      <td>False</td>
+      <td>False</td>
+      <td>0.999853</td>
+      <td>0.007967</td>
+      <td>0.007937</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 28 columns</p>
+</div>
+
+cell-5 train/test split and XGBoost Training
+Trained XGBoost.
+
+cell-6: Evaluation
+ROC AUC: 0.9873310810810811
+PR AUC : 0.9985525746899467
+
+              precision    recall  f1-score   support
+
+           0       0.78      0.88      0.82         8
+           1       0.99      0.97      0.98        74
+
+    accuracy                           0.96        82
+   macro avg       0.88      0.92      0.90        82
+weighted avg       0.97      0.96      0.96        82
+
+Confusion matrix:
+ [[ 7  1]
+ [ 2 72]]
+
+ cell-7: ablation evidence-only vs evidence+BN
+ Evidence-only ROC AUC: 0.9932432432432432
+Evidence+BN   ROC AUC: 0.9873310810810811
+
+cell-8 feature importance
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>importance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>p_bn3_match</th>
+      <td>0.355691</td>
+    </tr>
+    <tr>
+      <th>name_pattern_first_low_father_high</th>
+      <td>0.206107</td>
+    </tr>
+    <tr>
+      <th>name_pattern_all_low</th>
+      <td>0.168983</td>
+    </tr>
+    <tr>
+      <th>dob_year_diff_bin_2_4</th>
+      <td>0.159103</td>
+    </tr>
+    <tr>
+      <th>conflict_count_bin_2</th>
+      <td>0.065593</td>
+    </tr>
+    <tr>
+      <th>conflict_count_bin_3plus</th>
+      <td>0.018174</td>
+    </tr>
+    <tr>
+      <th>p_bn3_risk_reuse</th>
+      <td>0.011956</td>
+    </tr>
+    <tr>
+      <th>p_bn3_risk_impersonation</th>
+      <td>0.008123</td>
+    </tr>
+    <tr>
+      <th>woreda_bin_high</th>
+      <td>0.006269</td>
+    </tr>
+    <tr>
+      <th>region_eq_0</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>conflict_count_bin_1</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>conflict_count_bin_0</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>woreda_bin_med</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>woreda_bin_low</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>region_eq_1</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>phone_eq_0</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>gender_state_missing_any</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>phone_eq_1</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>gender_state_agree</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>dob_year_diff_bin_9_plus</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>dob_year_diff_bin_7_8</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>dob_year_diff_bin_5_6</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>dob_year_diff_bin_1</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>dob_year_diff_bin_0</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>name_pattern_mixed</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>name_pattern_first_low_grand_high</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>name_pattern_all_high</th>
+      <td>0.000000</td>
+    </tr>
+    <tr>
+      <th>gender_state_conflict</th>
+      <td>0.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+cell-9 save artifacts
+Saved model to: /Users/metasebiya21/work-projects/dynamic-bayessian-network/entity_resolution/data/models/xgb_model.json
+Saved feature columns to: /Users/metasebiya21/work-projects/dynamic-bayessian-network/entity_resolution/data/models/xgb_feature_columns.txt
+Saved OOF frame to: /Users/metasebiya21/work-projects/dynamic-bayessian-network/entity_resolution/data/models/training_frame_with_bn_oof.csv
